@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>library-reservation-system</title>
+    <title>Library Reservation System | CIS 641</title>
 
     <style>
         body {
@@ -108,106 +108,73 @@
                 font-size: 2rem;
             }
         }
+    
+        * { box-sizing: border-box; }
+        .nav-container { flex-wrap: wrap; gap: 12px; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+        .nav-links a { margin: 0; }
+        a { color: #34596e; }
+        a:focus-visible { outline: 2px solid #34596e; outline-offset: 4px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .grid .card { margin: 0; }
+        .card h3 { margin: 0 0 6px; color: #2f4858; font-size: 1.12rem; }
+        .card p { margin: 0; }
+        .resource { display: block; padding: 12px 0; border-bottom: 1px solid #e1e4e6; }
+        .resource:last-child { border-bottom: 0; }
+        .resource a { font-weight: bold; }
+        .resource p { color: #5f6f76; font-size: .95rem; margin: 3px 0 0; }
+        .architecture { display: flex; align-items: stretch; gap: 10px; }
+        .layer { flex: 1; background: #e9eef3; border: 1px solid #cbd6dc; border-radius: 8px; padding: 18px; text-align: center; }
+        .layer strong { display: block; color: #2f4858; }
+        .arrow { align-self: center; color: #607078; }
+        .button { display: inline-block; background: #e9eef3; border: 1px solid #cbd6dc; padding: 8px 14px; border-radius: 5px; text-decoration: none; margin: 5px 8px 5px 0; }
+        .button:hover { background: #dce5ec; }
+        @media (max-width: 700px) { main { padding: 32px 20px; } .architecture { flex-direction: column; } .arrow { transform: rotate(90deg); } .nav-links { justify-content: center; } }
     </style>
 </head>
-
 <body>
-
-<nav>
-    <div class="nav-container">
-        <div class="nav-name">library-reservation-system</div>
-
-        <div>
-            <a href="#overview">Overview</a>
-            <a href="#documents">Documents</a>
-            <a href="#artifacts">Artifacts</a>
-            <a href="#srs">SRS</a>
-            <a href="#team">Team</a>
-        </div>
-    </div>
-</nav>
-
+<nav><div class="nav-container"><div class="nav-name">library-reservation-system</div><div class="nav-links"><a href="#overview">Overview</a><a href="#features">Features</a><a href="#architecture">Architecture</a><a href="#documents">Documents</a><a href="#srs">SRS</a><a href="#artifacts">Artifacts</a><a href="#installation">Installation</a><a href="#team">Team</a></div></div></nav>
 <main>
-
-    <header>
-        <h1>Library Reservation System</h1>
-        <p>CIS 641 Term Project</p>
-    </header>
-
-    <section id="overview">
-        <h2>Project Overview</h2>
-
-        <p>The goal of our project is to create a web-based system that allows our users to reserve study rooms at a library. We want to create a website that allows our users to create an account and log in, view available rooms, reserve a room, view upcoming reservations, cancel reservations, and view previous reservations.
-
-            Our system should be able to store users, their reservations, and available rooms.
-
-            Staff or admin of the system should be able to add, edit, or remove study rooms, view reservation, cancel or modify reservations, and mark rooms unavailable.
-
-            We may also add a check-in feature so that a reserved room can be released if a user does not arrive within a certain amount of time.
-        </p>
-    </section>
-
-    <section id="documents">
-        <h2>Project Documents</h2>
-        
-        <a class="button"
-        href="https://github.com/Rachaeleapen/library-reservation-system.github.io/tree/main/docs"
-        target="_blank"
-        rel="noopener noreferrer">
-        View Project Documents
-        </a>
-
-    </section>
-
-    <section id="artifacts">
-        <h2>Project Artifacts</h2>
-
-        <a class="button"
-        href="https://github.com/Rachaeleapen/library-reservation-system.github.io/tree/main/artifacts"
-        target="_blank"
-        rel="noopener noreferrer">
-        View Project Artifacts
-        </a>
-
-    </section>
-
-    <section id="srs">
-        <h2>Software Requirements Specification</h2>
-        <a class="button"
-        href="https://github.com/Rachaeleapen/library-reservation-system.github.io/blob/main/docs/software_requirements_specification.md"
-        target="_blank"
-        rel="noopener noreferrer">
-        View Software Requirements Specification
-        </a>
-    </section>
-
-    <section id="team">
-        <h2>Team Members</h2>
-        
-        <ul>
-            <li>
-                <a href="https://github.com/Rachaeleapen/rachaeleapen.github.io"
-                target="_blank"
-                rel="noopener noreferrer">
+<header><h1>Library Reservation System</h1><p>CIS 641 Term Project · Fall 2026</p></header>
+<section id="overview">
+<h2>Project Overview</h2>
+<p>Our project is a web-based library study room reservation system designed to make it easier for users to find available rooms, make reservations and manage their bookings. The system uses a centralized database to store users, rooms and reservations, and applies booking rules to prevent overlapping reservations.</p><p>The project brings together requirements analysis, system modeling, design, implementation and testing. Administrative room management and automatic check-in are possible future improvements.</p>
+</section>
+<section id="features">
+<h2>Final System Features</h2>
+<div class="grid"><div class="card"><h3>User Authentication</h3><p>Google sign-in is part of the application design.</p></div><div class="card"><h3>Room Availability</h3><p>Find available start times by room, date and duration.</p></div><div class="card"><h3>Room Reservations</h3><p>Reserve a study room for one, two or three hours.</p></div><div class="card"><h3>Booking Validation</h3><p>Check booking rules and prevent overlapping reservations.</p></div><div class="card"><h3>Reservation Cancellation</h3><p>Cancel an eligible reservation and release its time period.</p></div><div class="card"><h3>Reservation History</h3><p>View upcoming and previous reservations.</p></div><div class="card"><h3>Reservation Calendar</h3><p>View reservations through the calendar interface.</p></div></div>
+</section>
+<section id="architecture">
+<h2>System Architecture</h2>
+<p>The application separates the user interface, reservation logic and database to support maintainability and data integrity.</p><div class="architecture"><div class="layer"><strong>Streamlit</strong>Presentation layer</div><span class="arrow" aria-hidden="true">→</span><div class="layer"><strong>Python</strong>Business logic</div><span class="arrow" aria-hidden="true">→</span><div class="layer"><strong>PostgreSQL</strong>Data layer</div></div>
+</section>
+<section id="documents">
+<h2>Project Documents</h2>
+<div class="card"><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/tree/main/docs" target="_blank" rel="noopener noreferrer">Project Documentation</a><p>Browse the main project documentation.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/tree/main/meetings" target="_blank" rel="noopener noreferrer">Meeting Minutes</a><p>Team discussions, progress and planning records.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/library-reservation-system.github.io/tree/main/docs" target="_blank" rel="noopener noreferrer">Earlier Project Documents</a><p>Browse documents from the original project website.</p></div></div>
+</section>
+<section id="srs">
+<h2>Software Requirements Specification</h2>
+<div class="card"><div class="resource"><a href="https://github.com/Rachaeleapen/library-reservation-system.github.io/blob/main/docs/software_requirements_specification.md" target="_blank" rel="noopener noreferrer">Midterm SRS</a><p>Initial software requirements and project analysis.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/docs/software_requirements_specification_final.md" target="_blank" rel="noopener noreferrer">Final SRS</a><p>Final requirements, change management and traceability documentation.</p></div></div>
+</section>
+<section id="artifacts">
+<h2>Project Artifacts</h2>
+<div class="card"><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/artifacts/final%20Use%20case%20diagram.pdf" target="_blank" rel="noopener noreferrer">Final Use Case Diagram</a><p>Main user interactions with the system.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/artifacts/final%20Activity%20diagram%20diagram%20reserve%20a%20room.pdf" target="_blank" rel="noopener noreferrer">Activity Diagram — Reserve a Room</a><p>Room reservation workflow.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/artifacts/final%20Activity%20diagram%20diagram%20cancel%20a%20reservation.pdf" target="_blank" rel="noopener noreferrer">Activity Diagram — Cancel a Reservation</a><p>Reservation cancellation workflow.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/artifacts/final%20Class%20diagram-descriptions-object%20diagram.pdf" target="_blank" rel="noopener noreferrer">Final Class and Object Diagrams</a><p>System structure, class descriptions and object diagrams.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/tree/main/artifacts" target="_blank" rel="noopener noreferrer">All Project Artifacts</a><p>Browse the complete artifact collection.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/library-reservation-system.github.io/tree/main/artifacts" target="_blank" rel="noopener noreferrer">Earlier Project Artifacts</a><p>Browse artifacts from the original project website.</p></div></div>
+</section>
+<section id="installation">
+<h2>Source Code and Installation</h2>
+<p>The application source code, setup instructions, database files and tests are available in the main project repository.</p><div class="card"><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam" target="_blank" rel="noopener noreferrer">Main GitHub Repository</a><p>Complete project source code and documentation.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/README.md" target="_blank" rel="noopener noreferrer">Installation and Setup Guide</a><p>Instructions for configuring and running the application.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/tree/main/website" target="_blank" rel="noopener noreferrer">Application Source Code</a><p>Streamlit application files.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/blob/main/website/README.md" target="_blank" rel="noopener noreferrer">Application README</a><p>Additional application documentation.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/tree/main/database" target="_blank" rel="noopener noreferrer">Database Files</a><p>Database setup and related files.</p></div><div class="resource"><a href="https://github.com/Rachaeleapen/GVSU-CIS641-LibraryResTeam/tree/main/tests" target="_blank" rel="noopener noreferrer">Backend Tests</a><p>Reservation logic and validation tests.</p></div></div>
+</section>
+<section id="team">
+<h2>Team Members</h2>
+<div class="grid"><div class="card"><h3><a href="https://rachaeleapen.github.io/" rel="noopener noreferrer" target="_blank">
                 Rachael Eapen
-                </a>
-            </li>
-            <li>
-                <a href="https://github.com/amitorko/amitorko.github.io"
-                target="_blank"
-                rel="noopener noreferrer">
+                </a></h3><p>Authentication and integration</p></div><div class="card"><h3><a href="https://amitorko.github.io/" rel="noopener noreferrer" target="_blank">
                 Amith Kumar Das Orko
-                </a>
-            </li>
-            <li>Lilly Jackson</li>
-        </ul>
-    </section>
-
+                </a></h3><p>Backend and database development</p></div><div class="card"><h3><a href="https://lillyjacks.github.io/lillyjacks/" rel="noopener noreferrer" target="_blank">
+                Lilly Jackson
+                </a></h3><p>Frontend and user interface</p></div></div>
+</section>
 </main>
-
-<footer>
-    CIS 641 · Fall 2026 · library-reservation-system
-</footer>
-
+<footer>CIS 641 · Fall 2026 · Library Reservation System</footer>
 </body>
 </html>
